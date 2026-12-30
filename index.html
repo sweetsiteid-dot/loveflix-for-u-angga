@@ -1,1082 +1,641 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>ANGGA'S DAY ♥ | A Little Gift From Noah</title>
-
-<link rel="stylesheet" href="style.css">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2b1018">
+  <title>A Little Birthday for You ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- AUDIO -->
-<audio id="bgMusic" loop>
+  <!-- AUDIO -->
+  <audio id="bgMusic" loop>
     <source src="lilin-kecil.mp3" type="audio/mpeg">
-</audio>
+  </audio>
 
-
-<!-- LOADING SCREEN -->
-<div id="loadingScreen">
-
-    <div class="netflix-logo">
-        FOR ANGGA ♥
+  <!-- LOADING -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-heart">♡</div>
+      <h2>A little something for you...</h2>
+      <p>Preparing your birthday surprise</p>
+      <div class="loading-bar"><span></span></div>
     </div>
+  </div>
 
-    <p>Preparing your little birthday surprise...</p>
+  <!-- PIN SCREEN -->
+  <section id="pinScreen" class="screen pin-screen">
+    <div class="pin-card">
+      <div class="pin-decoration">✦ ♡ ✦</div>
+      <p class="eyebrow">A LITTLE BIRTHDAY SURPRISE</p>
+      <h1>For someone<br><em>special.</em></h1>
+      <p class="pin-description">
+        Ada sesuatu yang aku siapkan buat mas.
+        Tapi sebelum itu, mas harus melewati satu pintu kecil ini dulu.
+      </p>
 
-</div>
-
-
-<!-- PIN SCREEN -->
-<div id="pinScreen" class="hidden">
-
-    <div class="pin-box">
-
-        <span>✦ A LITTLE SECRET ✦</span>
-
-        <h2>Do u know?</h2>
-
-        <p>Guess it. You might know the answer.</p>
-
+      <div class="pin-form">
         <input
-            type="password"
-            id="pinInput"
-            maxlength="4"
-            placeholder="••••"
-            inputmode="numeric"
+          type="password"
+          id="pinInput"
+          maxlength="4"
+          inputmode="numeric"
+          placeholder="••••"
+          autocomplete="off"
         >
-
-        <button onclick="checkPin()">
-            Open Your Gift ♥
+        <button onclick="checkPin()" class="primary-btn">
+          Open your gift ♡
         </button>
+      </div>
 
-        <span id="pinError"></span>
+      <p class="pin-hint">do u know? guess it</p>
+      <p id="pinError" class="error-message"></p>
+      <div class="pin-footer">made with a little love, just for you</div>
+    </div>
+  </section>
 
-        <p class="small-note">
-            This little surprise is only for you.
+  <!-- PROFILE SCREEN -->
+  <section id="profileScreen" class="screen profile-screen">
+    <div class="profile-card">
+      <div class="profile-icon">♡</div>
+      <p class="eyebrow">YOUR SPECIAL DAY</p>
+      <h1>It's your day,<br><em>mas.</em></h1>
+      <p>
+        Sebelum masuk, izinkan aku menemani mas
+        sebentar lewat halaman kecil ini.
+      </p>
+      <button onclick="enterLoveflix()" class="primary-btn">
+        Let's begin ♡
+      </button>
+      <span class="tiny-note">a little world made for you</span>
+    </div>
+  </section>
+
+  <!-- MAIN WEBSITE -->
+  <main id="mainApp" class="main-app">
+
+    <!-- HEADER -->
+    <header class="top-header">
+      <a href="#hero" class="brand">little<span>things.</span></a>
+      <button id="musicBtn" class="music-button" onclick="toggleMusic()">
+        ♫ Music
+      </button>
+    </header>
+
+    <!-- HERO -->
+    <section id="hero" class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">A DAY MADE FOR YOU</p>
+        <span class="hero-star">✦</span>
+        <h1>Happy Birthday,<br><em>mas boteng.</em></h1>
+        <p class="hero-subtitle">
+          Another year, another chapter, and another reason
+          to celebrate the person you are.
         </p>
+        <a href="#birthdayIntro" class="primary-btn play-btn">
+          Start the little journey ♡
+        </a>
+        <div class="hero-date">A SPECIAL DAY TO REMEMBER</div>
+      </div>
 
-    </div>
+      <div class="hidden-heart" onclick="collectHeart(this)">♡</div>
+      <div class="scroll-indicator">SCROLL TO EXPLORE ↓</div>
+    </section>
 
-</div>
-
-
-<!-- PROFILE SELECTION -->
-<div id="profileScreen" class="hidden">
-
-    <h1>Who's The Birthday Boy?</h1>
-
-    <div class="profiles">
-
-        <div class="profile-card" onclick="enterLoveflix()">
-
-            <img src="foto1.jpg" alt="Angga">
-
-            <p>Angga ♥</p>
-
-        </div>
-
-    </div>
-
-    <p>Someone has something to tell you...</p>
-
-</div>
-
-
-<!-- MAIN APP -->
-<div id="mainApp" class="hidden">
-
-
-<!-- NAVBAR -->
-<nav>
-
-    <div class="logo">
-        ANGGA'S DAY ♥
-    </div>
-
-    <ul>
-
-        <li><a href="#hero">Home</a></li>
-
-        <li><a href="#continue">Memories</a></li>
-
-        <li><a href="#letter">My Letter</a></li>
-
-        <li><a href="#quiz">Little Quiz</a></li>
-
-    </ul>
-
-</nav>
-
-
-<!-- HERO SECTION -->
-<section
-    id="hero"
-    class="hero"
-    style="background-image:url('foto1.jpg');"
->
-
-<div class="overlay"></div>
-
-<div class="hero-content">
-
-    <span class="badge">
-        ✦ TODAY IS ALL ABOUT YOU ✦
-    </span>
-
-    <h1>
-        HAPPY
-        <br>
-        BIRTHDAY,
-        <br>
-        ANGGA.
-    </h1>
-
-    <h3>
-        A Little Birthday Surprise From Noah ♥
-    </h3>
-
-    <p>
-
-        Another year of you,
-        another chapter of your life,
-        and another reason for me
-        to wish you nothing but happiness.
-
-        <br><br>
-
-        Hey, birthday boy.
-        I hope this little surprise makes you smile.
-
-    </p>
-
-    <div class="hero-buttons">
-
-        <button class="play-btn">
-            ▶ Play Our Little Story
-        </button>
-
-        <button
-            class="info-btn"
-            onclick="scrollToSection('continue')"
-        >
-            Explore Our Memories
-        </button>
-
-    </div>
-
-</div>
-
-
-<!-- Hidden Heart #1 -->
-<div class="hidden-heart" onclick="collectHeart(this)">
-    ❤️
-</div>
-
-</section>
-
-
-<!-- BIRTHDAY MESSAGE -->
-<section class="section" id="birthdayIntro">
-
-    <h2>It's Your Special Day! 🎂</h2>
-
-    <div class="letter-box">
-
-        <h3>
-            To The Birthday Boy, Angga.
-        </h3>
+    <!-- BIRTHDAY INTRO -->
+    <section id="birthdayIntro" class="content-section intro-section">
+      <div class="section-number">01 / A LITTLE INTRODUCTION</div>
+      <div class="intro-content">
+        <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
+        <h2>To the person<br>who deserves <em>happiness.</em></h2>
 
         <p>
-
-            HAPPYYY BIRTHDAYYY, MASSS! ♥️
-
-            <br><br>
-
-            Finally, it's your special day!
-
-            <br><br>
-
-            First of all, I hope you have
-            the happiest birthday ever.
-            I hope this new chapter brings you
-            so many beautiful things,
-            unexpected happiness,
-            good opportunities,
-            and everything you've been wishing for.
-
-            <br><br>
-
-            I hope you always have reasons to smile,
-            even when life gets a little difficult.
-
-            <br><br>
-
-            Please take care of yourself, okay?
-
-            Don't skip meals,
-            don't stay up too late,
-            and don't forget that you deserve
-            all the good things in this world.
-
-            <br><br>
-
-            And one more thing...
-
-            Don't stop being that silly,
-            annoying, funny,
-            and adorable Mas Boteng.
-
-            Because that's you,
-            and that's one of the little things
-            that makes you special.
-
-            <br><br>
-
-            Enjoy your day, Angga!
-
-            Today, you're the main character. ♥️
-
+          Hai, mas. Happy birthday yaaa!
         </p>
-
-    </div>
-
-</section>
-
-
-<!-- CONTINUE WATCHING / MEMORIES -->
-<section id="continue" class="section">
-
-    <h2>Little Pieces of Us 🤍</h2>
-
-    <p class="game-desc">
-
-        Not every beautiful story
-        has to end the way we imagined.
-        Some memories are still worth keeping.
-
-    </p>
-
-    <div class="movie-row">
-
-        <div class="movie-card">
-
-            <img src="foto2.jpg" alt="Memory 01">
-
-            <div class="movie-info">
-
-                <h3>Once Upon a Time</h3>
-
-                <p>Where everything started.</p>
-
-            </div>
-
-        </div>
-
-
-        <div class="movie-card">
-
-            <img src="foto3.jpg" alt="Memory 02">
-
-            <div class="movie-info">
-
-                <h3>Little Happiness</h3>
-
-                <p>Those unforgettable moments.</p>
-
-            </div>
-
-        </div>
-
-
-        <div class="movie-card">
-
-            <img src="foto4.jpg" alt="Memory 03">
-
-            <div class="movie-info">
-
-                <h3>My Favorite Human</h3>
-
-                <p>Guess who?</p>
-
-            </div>
-
-        </div>
-
-
-        <div class="movie-card">
-
-            <img src="foto5.jpg" alt="Memory 04">
-
-            <div class="movie-info">
-
-                <h3>Still A Good Memory</h3>
-
-                <p>Some things never lose their meaning.</p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- PHOTO GALLERY -->
-<section class="section">
-
-    <h2>14 Little Reasons to Smile 📸</h2>
-
-    <p class="game-desc">
-
-        A collection of little moments
-        that deserve a place in this tiny corner.
-
-    </p>
-
-    <div class="grid-gallery">
-
-        <div class="poster">
-            <img src="foto6.jpg" alt="Memory 05">
-        </div>
-
-        <div class="poster">
-            <img src="foto7.jpg" alt="Memory 06">
-        </div>
-
-        <div class="poster">
-            <img src="foto8.jpg" alt="Memory 07">
-        </div>
-
-        <div class="poster">
-            <img src="foto9.jpg" alt="Memory 08">
-        </div>
-
-        <div class="poster">
-            <img src="foto10.jpg" alt="Memory 09">
-        </div>
-
-        <div class="poster">
-            <img src="foto11.jpg" alt="Memory 10">
-        </div>
-
-        <div class="poster">
-            <img src="foto12.jpg" alt="Memory 11">
-        </div>
-
-        <div class="poster">
-            <img src="foto13.jpg" alt="Memory 12">
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- LOVE LETTER -->
-<section id="letter" class="section">
-
-    <h2>A Letter From Noah 💌</h2>
-
-    <div class="letter-box">
-
-        <h3>
-            Dear Angga, My Mas Boteng.
-        </h3>
 
         <p>
-
-            Happy birthday, Mas.
-
-            <br><br>
-
-            I actually don't know how to begin
-            this letter because there are
-            so many things I want to say.
-
-            But I guess I'll start with
-            something simple.
-
-            I'm happy that you're here,
-            and I'm happy that I still get
-            to wish you on your special day.
-
-            <br><br>
-
-            We've been through quite a lot,
-            haven't we?
-
-            We had our beautiful moments,
-            our silly conversations,
-            our random laughs,
-            and little things that probably
-            only we could understand.
-
-            <br><br>
-
-            Then life happened.
-
-            We went our separate ways
-            for a while,
-            and there was a time when
-            we weren't as close as before.
-
-            But I'm glad that we never
-            had to turn everything
-            into something ugly.
-
-            <br><br>
-
-            We ended things peacefully,
-            and somehow,
-            here we are again.
-
-            Talking, laughing,
-            and getting close in our own way.
-
-            <br><br>
-
-            I don't know what the future holds,
-            and I don't want to pretend
-            that I know everything.
-
-            But I do know that
-            having you around again
-            feels like something
-            worth appreciating.
-
-            <br><br>
-
-            And you know what's a little funny?
-
-            If things had gone differently,
-            today wouldn't just be your birthday.
-
-            It would've been our second anniversary.
-
-            <br><br>
-
-            TWO YEARS, MAS.
-
-            Imagine that.
-
-            Maybe we'd be celebrating
-            another year together today,
-            taking pictures,
-            exchanging silly messages,
-            and making another little memory.
-
-            <br><br>
-
-            But even though that isn't
-            the story we're living right now,
-            I'm still grateful for the chapters
-            we once had.
-
-            <br><br>
-
-            I don't want this letter
-            to make you feel sad.
-
-            Because today is your birthday,
-            and I want you to be happy.
-
-            I just want you to know
-            that the feelings and care
-            I once had for you
-            were never something meaningless.
-
-            <br><br>
-
-            Thank you for being Angga.
-
-            Thank you for the memories,
-            for the laughter,
-            and for still being someone
-            I can smile about.
-
-            <br><br>
-
-            I hope this year treats you kindly.
-
-            I hope you achieve your dreams,
-            find happiness in little things,
-            and become the best version of yourself.
-
-            <br><br>
-
-            Stay healthy,
-            stay happy,
-            and please keep that silly smile.
-
-            <br><br>
-
-            Happy birthday, Mas Boteng.
-
-            You deserve a beautiful life.
-
-            <br><br>
-
-            With love and lots of affection,
-
-            <br><br>
-
-            — Noah ♥️
-
+          Hari ini adalah hari yang spesial karena seseorang
+          yang pernah menjadi bagian penting dalam ceritaku
+          sedang bertambah usia.
         </p>
-
-    </div>
-
-
-    <!-- Hidden Heart #2 -->
-    <div class="hidden-heart letter-heart" onclick="collectHeart(this)">
-        ❤️
-    </div>
-
-</section>
-
-
-<!-- ANNIVERSARY SECTION -->
-<section class="section" id="anniversary">
-
-    <span class="badge">
-        A LITTLE MEMORY FROM ANOTHER TIMELINE
-    </span>
-
-    <h2>Almost Two Years... 🤍</h2>
-
-    <div class="letter-box">
-
-        <h3>
-            The Anniversary That Almost Was.
-        </h3>
 
         <p>
-
-            Hey, Mas.
-
-            There's something I want
-            to leave here.
-
-            <br><br>
-
-            Today, somewhere in another version
-            of our story,
-            we might have been celebrating
-            our second anniversary.
-
-            <br><br>
-
-            Two years of us.
-
-            Two years of memories,
-            silly fights,
-            random laughter,
-            and countless little moments.
-
-            <br><br>
-
-            Maybe we'd have another
-            anniversary picture today.
-
-            Maybe we'd be making plans
-            for another year together.
-
-            <br><br>
-
-            But things turned out differently.
-
-            And that's okay.
-
-            <br><br>
-
-            I don't regret the good things
-            we once shared.
-
-            I'm glad we met,
-            glad we had those moments,
-            and glad we can still be kind
-            to each other after everything.
-
-            <br><br>
-
-            So here's a little toast
-            to the story we once had.
-
-            Not every chapter needs
-            to last forever to be meaningful.
-
-            <br><br>
-
-            Happy birthday once again, Angga.
-
-            Today, let's celebrate you.
-
-            ♥️
-
+          Aku harap di umur yang baru ini, mas selalu diberi
+          kesehatan, ketenangan, banyak kebahagiaan, dan
+          hal-hal baik yang selama ini mas usahakan.
         </p>
-
-    </div>
-
-</section>
-
-
-<!-- ACHIEVEMENT SYSTEM -->
-<section class="section">
-
-    <h2>Birthday Achievements 🏆</h2>
-
-    <div class="achievement-box">
-
-        <div class="achievement" id="ach1">
-            ⬜ Birthday Boy Login
-        </div>
-
-        <div class="achievement" id="ach2">
-            ⬜ Read Noah's Letter
-        </div>
-
-        <div class="achievement" id="ach3">
-            ⬜ Birthday Quiz Master
-        </div>
-
-        <div class="achievement" id="ach4">
-            ⬜ Memory Match Master
-        </div>
-
-        <div class="achievement" id="ach5">
-            ⬜ Hidden Heart Collector
-        </div>
-
-        <div class="achievement" id="ach6">
-            ⬜ Birthday Surprise Completed
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- MEMORY MATCH GAME -->
-<section id="memoryGame" class="section">
-
-    <h2>Let's Play, Birthday Boy! 🎮</h2>
-
-    <p class="game-desc">
-
-        Match all the cards
-        to unlock a special message.
-
-    </p>
-
-    <div class="memory-grid">
-
-        <div class="memory-card" data-card="1">
-            <div class="front">?</div>
-            <div class="back">❤️</div>
-        </div>
-
-        <div class="memory-card" data-card="1">
-            <div class="front">?</div>
-            <div class="back">❤️</div>
-        </div>
-
-        <div class="memory-card" data-card="2">
-            <div class="front">?</div>
-            <div class="back">🎂</div>
-        </div>
-
-        <div class="memory-card" data-card="2">
-            <div class="front">?</div>
-            <div class="back">🎂</div>
-        </div>
-
-        <div class="memory-card" data-card="3">
-            <div class="front">?</div>
-            <div class="back">🫶</div>
-        </div>
-
-        <div class="memory-card" data-card="3">
-            <div class="front">?</div>
-            <div class="back">🫶</div>
-        </div>
-
-    </div>
-
-    <div id="memoryResult"></div>
-
-
-    <!-- Hidden Heart #3 -->
-    <div class="hidden-heart game-heart" onclick="collectHeart(this)">
-        ❤️
-    </div>
-
-</section>
-
-
-<!-- SECRET BIRTHDAY SURPRISE -->
-<section class="section" id="secretEpisode">
-
-    <h2>A Little Secret For You 🔐</h2>
-
-    <div class="secret-lock">
 
         <p>
-
-            Find all the hidden hearts
-            to reveal another surprise.
-
+          Semoga dunia lebih sering baik sama mas.
+          Jangan lupa bahagia, jangan terlalu keras sama diri
+          sendiri, dan tetap jadi mas yang aku kenal.
         </p>
+      </div>
+      <div class="hidden-heart" onclick="collectHeart(this)">♡</div>
+    </section>
 
-        <button id="unlockBtn" disabled>
-            Locked ♥
-        </button>
+    <!-- MEMORIES -->
+    <section id="memories" class="content-section memories-section">
+      <div class="section-number">02 / LITTLE MEMORIES</div>
+      <div class="section-heading">
+        <p class="eyebrow">SOME THINGS STAY</p>
+        <h2>Little moments,<br><em>big meanings.</em></h2>
+        <p>
+          Beberapa hal mungkin sudah berlalu,
+          tapi bukan berarti semuanya kehilangan arti.
+        </p>
+      </div>
 
-    </div>
+      <div class="memory-list">
+        <article class="memory-item">
+          <span class="memory-index">01</span>
+          <div>
+            <h3>Things I still remember</h3>
+            <p>
+              Ada percakapan sederhana, tawa kecil,
+              dan momen yang mungkin terlihat biasa,
+              tapi ternyata masih tersimpan.
+            </p>
+          </div>
+        </article>
 
-    <div id="secretContent" class="hidden">
+        <article class="memory-item">
+          <span class="memory-index">02</span>
+          <div>
+            <h3>Our little universe</h3>
+            <p>
+              Kita pernah punya dunia kecil sendiri.
+              Walaupun sekarang bentuknya berbeda,
+              aku tetap menghargai cerita itu.
+            </p>
+          </div>
+        </article>
 
-        <img
-            src="foto14.jpg"
-            class="secret-photo"
-            alt="Angga's Special Photo"
-        >
+        <article class="memory-item">
+          <span class="memory-index">03</span>
+          <div>
+            <h3>Still wishing you well</h3>
+            <p>
+              Tidak semua cerita harus berjalan seperti
+              yang pernah kita bayangkan. Tapi aku tetap
+              berharap banyak hal baik datang ke hidup mas.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-        <h3>
-            One More Thing, Mas Angga. ♥
-        </h3>
+    <!-- GALLERY -->
+    <section id="gallery" class="content-section gallery-section">
+      <div class="section-number">03 / A COLLECTION OF MOMENTS</div>
+      <div class="section-heading">
+        <p class="eyebrow">FROZEN IN TIME</p>
+        <h2>A little gallery<br>of <em>us.</em></h2>
+        <p>Empat belas potongan kecil dari sebuah cerita.</p>
+      </div>
+
+      <div class="photo-gallery">
+        <figure class="gallery-photo">
+          <img src="foto1.jpg" alt="Our memory 1">
+          <figcaption>little moment no. 01 ♡</figcaption>
+        </figure>
+        <figure class="gallery-photo">
+          <img src="foto2.jpg" alt="Our memory 2">
+          <figcaption>little moment no. 02 ♡</figcaption>
+        </figure>
+        <figure class="gallery-photo">
+          <img src="foto3.jpg" alt="Our memory 3">
+          <figcaption>little moment no. 03 ♡</figcaption>
+        </figure>
+        <figure class="gallery-photo">
+          <img src="foto4.jpg" alt="Our memory 4">
+          <figcaption>little moment no. 04 ♡</figcaption>
+        </figure>
+        <figure class="gallery-photo">
+          <img src="foto5.jpg" alt="Our memory 5">
+          <figcaption>little moment no. 05 ♡</figcaption>
+        </figure>
+        <figure class="gallery-photo">
+          <img src="foto6.jpg" alt="Our memory 6">
+          <figcaption>little moment no. 06 ♡</figcaption>
+        </figure>
+        <figure class="gallery-photo">
+          <img src="foto7.jpg" alt="Our memory 7">
+          <figcaption>little moment no. 07 ♡</figcaption>
+        </figure>
+        <figure class="gallery-photo">
+          <img src="foto8.jpg" alt="Our memory 8">
+          <figcaption>little moment no. 08 ♡</figcaption>
+        </figure>
+        <figure class="gallery-photo">
+          <img src="foto9.jpg" alt="Our memory 9">
+          <figcaption>little moment no. 09 ♡</figcaption>
+        </figure>
+        <figure class="gallery-photo">
+          <img src="foto10.jpg" alt="Our memory 10">
+          <figcaption>little moment no. 10 ♡</figcaption>
+        </figure>
+        <figure class="gallery-photo">
+          <img src="foto11.jpg" alt="Our memory 11">
+          <figcaption>little moment no. 11 ♡</figcaption>
+        </figure>
+        <figure class="gallery-photo">
+          <img src="foto12.jpg" alt="Our memory 12">
+          <figcaption>little moment no. 12 ♡</figcaption>
+        </figure>
+        <figure class="gallery-photo">
+          <img src="foto13.jpg" alt="Our memory 13">
+          <figcaption>little moment no. 13 ♡</figcaption>
+        </figure>
+        <figure class="gallery-photo">
+          <img src="foto14.jpg" alt="Our memory 14">
+          <figcaption>little moment no. 14 ♡</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LETTER -->
+    <section id="letter" class="content-section letter-section">
+      <div class="section-number">04 / A LETTER FOR YOU</div>
+      <div class="letter-paper">
+        <p class="eyebrow">OPEN WHEN YOU HAVE A MOMENT</p>
+        <h2>Dear <em>mas,</em></h2>
+
+        <div class="letter-body">
+          <p>
+            Hai mas boteng,
+          </p>
+
+          <p>
+            Kalau mas sampai di bagian ini, berarti mas sudah
+            meluangkan sedikit waktu buat membaca sesuatu
+            yang aku tulis khusus untuk mas.
+          </p>
+
+          <p>
+            Pertama-tama, selamat ulang tahun ya, mas.
+            Terima kasih sudah bertahan sejauh ini.
+            Aku tahu mungkin ada banyak hal yang mas lewati,
+            ada hari-hari yang berat, ada hal yang nggak selalu
+            bisa mas ceritakan ke orang lain.
+          </p>
+
+          <p>
+            Aku nggak tahu semua hal yang sedang mas perjuangkan,
+            tapi aku sungguh berharap semuanya perlahan menemukan
+            jalan terbaiknya. Semoga mas selalu punya tenaga
+            untuk melanjutkan hal-hal yang mas impikan.
+          </p>
+
+          <p>
+            Kita memang pernah punya cerita yang cukup panjang.
+            Ada masa ketika semuanya terasa dekat, lalu ada masa
+            ketika kita memilih berjalan masing-masing.
+            Aku nggak mau mengubah masa lalu atau memaksa
+            sesuatu harus kembali seperti dulu.
+          </p>
+
+          <p>
+            Tapi aku senang karena sekarang kita bisa kembali
+            dekat, bisa ngobrol lagi, bisa saling bercanda,
+            dan tetap punya ruang untuk saling peduli.
+            Buat aku, itu juga sesuatu yang berharga.
+          </p>
+
+          <p>
+            Mas, jangan pernah merasa harus menjadi sempurna
+            untuk pantas mendapatkan hal-hal baik.
+            Mas tetap berharga bahkan di hari ketika mas
+            merasa belum melakukan apa-apa.
+          </p>
+
+          <p>
+            Aku harap umur baru ini membawa lebih banyak
+            alasan untuk tersenyum. Semoga rezekinya lancar,
+            langkahnya dimudahkan, hatinya lebih tenang,
+            dan semua doa baik yang mas simpan satu per satu
+            bisa menemukan waktunya.
+          </p>
+
+          <p>
+            Kalau suatu hari mas merasa capek, istirahat ya.
+            Nggak harus selalu kuat, nggak harus selalu
+            punya jawaban untuk semuanya.
+          </p>
+
+          <p>
+            Sekali lagi, happy birthday, mas.
+            Semoga hari ini terasa hangat dan menyenangkan.
+            Aku senang bisa ikut merayakan hari spesial mas,
+            walaupun lewat sesuatu yang sederhana seperti ini.
+          </p>
+
+          <p class="letter-signature">
+            With love,<br>
+            <strong>Noah ♡</strong>
+          </p>
+        </div>
+      </div>
+      <div class="hidden-heart" onclick="collectHeart(this)">♡</div>
+    </section>
+
+    <!-- ALMOST TWO YEARS -->
+    <section id="anniversary" class="content-section anniversary-section">
+      <div class="section-number">05 / A DATE THAT MEANS SOMETHING</div>
+      <div class="anniversary-content">
+        <p class="eyebrow">A LITTLE WHAT IF</p>
+        <span class="anniversary-symbol">Ⅱ</span>
+        <h2>Almost<br><em>two years.</em></h2>
+
+        <p class="anniversary-lead">
+          Ada satu hal kecil yang rasanya pantas
+          untuk dikenang hari ini.
+        </p>
 
         <p>
-
-            If there's one thing
-            I want you to remember today,
-            it's that you matter.
-
-            <br><br>
-
-            You are worthy of happiness,
-            beautiful opportunities,
-            and all the love this world
-            has to offer.
-
-            <br><br>
-
-            Thank you for being
-            one of the beautiful parts
-            of my story.
-
-            <br><br>
-
-            I hope we keep finding reasons
-            to smile whenever our paths meet.
-
-            <br><br>
-
-            Happy birthday, Boteng.
-
-            <br><br>
-
-            — Noah ♥️
-
+          Kalau semuanya berjalan seperti yang dulu pernah
+          kita bayangkan, mungkin hari ini juga akan menjadi
+          salah satu tanggal yang kita rayakan bersama:
+          hampir dua tahun perjalanan kita.
         </p>
 
-    </div>
+        <p>
+          Tapi hidup punya jalannya sendiri, ya, mas.
+          Kita pernah berjarak, pernah memilih jalan masing-masing,
+          dan sekarang dipertemukan lagi dalam keadaan yang berbeda.
+        </p>
 
-</section>
+        <p>
+          Aku nggak menulis ini untuk membuat mas merasa
+          harus kembali ke masa lalu. Aku cuma ingin bilang
+          kalau cerita yang pernah kita punya tetap punya
+          tempatnya sendiri.
+        </p>
 
+        <p>
+          Terima kasih untuk bagian-bagian kecil dari perjalanan itu.
+          Dan terima kasih karena sekarang kita masih bisa
+          saling menyapa dengan hangat.
+        </p>
 
-<!-- QUIZ SECTION -->
-<section id="quiz" class="section">
+        <div class="anniversary-quote">
+          "Some dates don't need a celebration to remain meaningful."
+        </div>
+      </div>
+      <div class="hidden-heart" onclick="collectHeart(this)">♡</div>
+    </section>
 
-    <h2>A Little Birthday Quiz ♥</h2>
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="content-section achievements-section">
+      <div class="section-number">06 / LITTLE ACHIEVEMENTS</div>
+      <div class="section-heading">
+        <p class="eyebrow">YOUR LITTLE QUEST</p>
+        <h2>Collect the<br><em>little moments.</em></h2>
+        <p>Selesaikan beberapa hal kecil untuk membuka surprise.</p>
+      </div>
 
-    <div class="quiz-box">
-
-        <h3>
-            Who prepared this little surprise for you?
-        </h3>
-
-        <button onclick="correctAnswer()">
-            Noah, obviously. ♥
-        </button>
-
-        <button onclick="wrongAnswer()">
-            Your secret admirer
-        </button>
-
-        <button onclick="wrongAnswer()">
-            Your birthday cake
-        </button>
-
-        <div id="quizResult"></div>
-
-    </div>
-
-</section>
-
-
-<!-- SEASON COMPLETION -->
-<section id="seasonComplete" class="section">
-
-    <h2>Your Birthday Progress ♥</h2>
-
-    <div class="season-box">
-
-        <div class="progress-bar">
-
-            <div id="seasonProgress" class="progress-fill"></div>
-
+      <div class="achievement-list">
+        <div class="achievement-item" id="ach1">
+          <span class="achievement-icon">♡</span>
+          <div>
+            <h3>Birthday Boy Login</h3>
+            <p>Successfully entered the little world.</p>
+          </div>
+          <span class="achievement-status">LOCKED</span>
         </div>
 
-        <p id="progressText">
-            0 / 6 Achievements Completed
-        </p>
-
-        <div id="seasonBadge">
-            🎂 Happy Birthday, Angga!
+        <div class="achievement-item" id="ach2">
+          <span class="achievement-icon">✉</span>
+          <div>
+            <h3>Read Noah's Letter</h3>
+            <p>A little letter, just for you.</p>
+          </div>
+          <span class="achievement-status">LOCKED</span>
         </div>
 
+        <div class="achievement-item" id="ach3">
+          <span class="achievement-icon">✦</span>
+          <div>
+            <h3>Birthday Quiz Master</h3>
+            <p>Answer the little birthday question.</p>
+          </div>
+          <span class="achievement-status">LOCKED</span>
+        </div>
+
+        <div class="achievement-item" id="ach4">
+          <span class="achievement-icon">▦</span>
+          <div>
+            <h3>Memory Match Master</h3>
+            <p>Match all the little memories.</p>
+          </div>
+          <span class="achievement-status">LOCKED</span>
+        </div>
+
+        <div class="achievement-item" id="ach5">
+          <span class="achievement-icon">♡</span>
+          <div>
+            <h3>Hidden Heart Collector</h3>
+            <p>Find all five hidden hearts.</p>
+          </div>
+          <span class="achievement-status">LOCKED</span>
+        </div>
+
+        <div class="achievement-item" id="ach6">
+          <span class="achievement-icon">🎁</span>
+          <div>
+            <h3>Birthday Surprise Completed</h3>
+            <p>Discover the final little surprise.</p>
+          </div>
+          <span class="achievement-status">LOCKED</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMORY GAME -->
+    <section id="memoryGame" class="content-section game-section">
+      <div class="section-number">07 / A LITTLE GAME</div>
+      <div class="section-heading">
+        <p class="eyebrow">LET'S PLAY, MAS</p>
+        <h2>Memory<br><em>match.</em></h2>
+        <p>
+          Coba temukan pasangan kartu yang sama.
+          Santai aja, nggak ada batas waktu.
+        </p>
+      </div>
+
+      <div class="memory-game-container">
+        <div class="memory-grid">
+          <button class="memory-card" type="button" data-card="1">♡</button>
+          <button class="memory-card" type="button" data-card="2">✦</button>
+          <button class="memory-card" type="button" data-card="3">☾</button>
+          <button class="memory-card" type="button" data-card="4">♡</button>
+          <button class="memory-card" type="button" data-card="5">✧</button>
+          <button class="memory-card" type="button" data-card="6">☾</button>
+          <button class="memory-card" type="button" data-card="7">✦</button>
+          <button class="memory-card" type="button" data-card="8">✧</button>
+        </div>
+        <p id="memoryResult" class="game-result"></p>
+      </div>
+    </section>
+
+    <!-- HIDDEN HEARTS -->
+    <section id="seasonComplete" class="content-section heart-section">
+      <div class="section-number">08 / A LITTLE TREASURE HUNT</div>
+      <div class="section-heading">
+        <p class="eyebrow">FIND THE LITTLE HEARTS</p>
+        <h2>Five little<br><em>secrets.</em></h2>
+        <p>
+          Ada lima hati kecil yang tersembunyi di halaman ini.
+          Kalau ketemu semuanya, ada sesuatu buat mas.
+        </p>
+      </div>
+
+      <div class="heart-progress">
+        <span id="seasonProgress">0 / 5 hearts found</span>
+        <p id="progressText">Keep looking, mas ♡</p>
+      </div>
+
+      <div class="hidden-heart" onclick="collectHeart(this)">♡</div>
+
+      <button id="unlockBtn" class="primary-btn" onclick="renewSeason()" disabled>
+        Unlock your surprise ♡
+      </button>
+
+      <div id="secretContent" class="secret-content" style="display:none;">
+        <h3>You found them all!</h3>
+        <p>Mas berhasil menemukan semua hati kecilnya.</p>
+      </div>
+    </section>
+
+    <!-- SECRET SURPRISE -->
+    <section id="secretEpisode" class="content-section secret-section">
+      <div class="section-number">09 / JUST FOR YOU</div>
+      <div id="secretContent" class="secret-message">
+        <p class="eyebrow">A LITTLE SECRET</p>
+        <h2>One more thing,<br><em>mas.</em></h2>
+        <p>
+          Kalau mas sedang membaca ini, berarti mas sudah
+          menemukan semua hati kecil yang aku sembunyikan.
+        </p>
+        <p>
+          Hadiah ini mungkin nggak bisa dibungkus dengan pita,
+          nggak bisa diletakkan di atas meja, dan nggak bisa
+          mas simpan di dalam lemari.
+        </p>
+        <p>
+          Tapi aku harap halaman kecil ini bisa menjadi
+          salah satu hal manis yang mas ingat dari hari ini.
+        </p>
+        <p class="secret-ending">
+          You deserve all the good things, mas boteng. ♡
+        </p>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="content-section quiz-section">
+      <div class="section-number">10 / ONE LITTLE QUESTION</div>
+      <div class="quiz-card">
+        <p class="eyebrow">LET'S SEE IF YOU KNOW</p>
+        <h2>Who made<br>this little gift?</h2>
+        <p class="quiz-description">
+          Pertanyaan gampang banget. Masa mas nggak tahu?
+        </p>
+
+        <div class="quiz-options">
+          <button onclick="wrongAnswer()">Someone random</button>
+          <button onclick="correctAnswer()">Noah ♡</button>
+          <button onclick="wrongAnswer()">A secret admirer</button>
+        </div>
+
+        <p id="quizResult" class="quiz-result"></p>
+      </div>
+    </section>
+
+    <!-- FINAL PROGRESS -->
+    <section class="content-section progress-section">
+      <div class="section-number">11 / YOUR LITTLE JOURNEY</div>
+      <p class="eyebrow">A LITTLE PROGRESS</p>
+      <h2>Look how far<br>you've <em>come.</em></h2>
+
+      <div class="progress-track">
+        <div id="seasonBadge" class="progress-fill"></div>
+      </div>
+      <p id="progressText">A little more to go, mas ♡</p>
+    </section>
+
+    <!-- CREDITS -->
+    <section id="credits" class="content-section credits-section">
+      <div class="section-number">12 / MADE WITH LOVE</div>
+      <div class="credits-content">
+        <div class="credits-symbol">♡</div>
+        <p class="eyebrow">A LITTLE NOTE FROM NOAH</p>
+        <h2>For you,<br><em>always.</em></h2>
+        <p>
+          Terima kasih sudah menjadi bagian dari beberapa
+          halaman cerita yang pernah aku tulis.
+        </p>
+        <p>
+          Semoga setelah menutup halaman ini, mas tetap
+          membawa sedikit senyum dari hal-hal kecil di dalamnya.
+        </p>
+        <div class="credits-signature">— Noah</div>
+      </div>
+      <div class="hidden-heart" onclick="collectHeart(this)">♡</div>
+    </section>
+
+    <!-- FINAL SCREEN -->
+    <section class="final-screen">
+      <div class="final-decoration">✦ ♡ ✦</div>
+      <p class="eyebrow">AND THAT'S A WRAP</p>
+      <h1>Happy Birthday,<br><em>mas boteng.</em></h1>
+      <p>
+        May this new chapter be kinder, brighter,
+        and filled with beautiful little things.
+      </p>
+      <div class="final-heart">♡</div>
+      <p class="final-signature">With love, Noah.</p>
+
+      <button class="primary-btn" onclick="renewSeason()">
+        Once again, happy birthday ♡
+      </button>
+      <p id="renewMessage" class="renew-message"></p>
+    </section>
+
+  </main>
+
+  <!-- POPUPS -->
+  <div id="achievementPopup" class="achievement-popup">
+    <div class="popup-content">
+      <span>✦</span>
+      <h3>Achievement unlocked!</h3>
+      <p id="achievementPopupText"></p>
     </div>
+  </div>
 
-
-    <!-- Hidden Heart #4 -->
-    <div class="hidden-heart season-heart" onclick="collectHeart(this)">
-        ❤️
+  <div id="seasonUnlocked" class="season-unlocked">
+    <div class="unlocked-card">
+      <span class="unlocked-icon">♡</span>
+      <h2>Surprise unlocked!</h2>
+      <p>There's something waiting for you, mas.</p>
+      <button class="primary-btn" onclick="closeSeasonUnlocked()">
+        Let's see ♡
+      </button>
     </div>
+  </div>
 
-</section>
+  <!-- CONFETTI -->
+  <div id="confettiContainer" class="confetti-container"></div>
 
-
-<!-- ENDING CREDITS -->
-<section id="credits" class="credits-section">
-
-    <div class="credits-wrapper">
-
-        <h1>
-            A LITTLE GIFT
-        </h1>
-
-        <p>
-            A Birthday Story
-        </p>
-
-        <br>
-
-        <p>
-            Made With Love By
-        </p>
-
-        <h2>
-            Noah ♥
-        </h2>
-
-        <br>
-
-        <p>
-            Dedicated To
-        </p>
-
-        <h2>
-            Angga
-        </h2>
-
-        <br>
-
-        <p>
-            The Birthday Boy
-        </p>
-
-        <h2>
-            Our Favorite Mas Boteng
-        </h2>
-
-        <br>
-
-        <p>
-            Special Memory
-        </p>
-
-        <h2>
-            Almost 2 Years
-        </h2>
-
-        <br>
-
-        <p>
-            Genre
-        </p>
-
-        <h2>
-            Birthday • Memories • Affection
-        </h2>
-
-        <br><br>
-
-        <h1>
-            HAPPY BIRTHDAY, ANGGA!
-        </h1>
-
-        <h2>
-            With Love, Noah. ♥
-        </h2>
-
-    </div>
-
-
-    <!-- Hidden Heart #5 -->
-    <div class="hidden-heart credits-heart" onclick="collectHeart(this)">
-        ❤️
-    </div>
-
-</section>
-
-
-<!-- FINAL SCREEN -->
-<section class="final-screen">
-
-    <div class="final-card">
-
-        <h1>
-            One Last Wish For You. 🤍
-        </h1>
-
-        <p>
-
-            Another year older,
-            another year wiser.
-
-            <br><br>
-
-            I hope this little website
-            becomes one of the tiny things
-            that makes you smile today.
-
-            <br><br>
-
-            Whatever happens next,
-            I hope life gives you
-            plenty of beautiful chapters.
-
-            <br><br>
-
-            And please remember...
-
-            You will always deserve
-            the happiest birthday.
-
-            <br><br>
-
-            Once again,
-            HAPPY BIRTHDAY, MAS BOTENG!
-
-        </p>
-
-        <button onclick="renewSeason()" class="renew-btn">
-            THANK YOU, NOAH ♥
-        </button>
-
-        <div id="renewMessage"></div>
-
-    </div>
-
-</section>
-
-
-</div>
-<!-- END MAIN APP -->
-
-
-<!-- CONFETTI -->
-<div id="confettiContainer"></div>
-
-
-<!-- FLOATING HEARTS -->
-<div class="floating-hearts">
-
-    <span>❤️</span>
-    <span>🤍</span>
-    <span>🎂</span>
-    <span>🫶</span>
-    <span>✨</span>
-
-</div>
-
-
-<!-- POPUP ACHIEVEMENT -->
-<div id="achievementPopup" class="achievement-popup">
-    🏆 Achievement Unlocked!
-</div>
-
-
-<!-- SUCCESS SCREEN -->
-<div id="seasonUnlocked" class="season-unlocked hidden">
-
-    <div class="unlock-box">
-
-        <h1>
-            🎂 HAPPY BIRTHDAY, ANGGA!
-        </h1>
-
-        <p>
-
-            Today is all about you.
-
-            <br><br>
-
-            I hope you enjoyed
-            this little surprise.
-
-            <br><br>
-
-            Thank you for being
-            a part of my story.
-
-            <br><br>
-
-            Here's to another year
-            of beautiful possibilities.
-
-        </p>
-
-        <h3>
-            With Love, Noah. ♥
-        </h3>
-
-        <button onclick="closeSeasonUnlocked()">
-            Continue
-        </button>
-
-    </div>
-
-</div>
-
-
-<!-- FOOTER -->
-<footer>
-
-    <p>
-        Made with love by Noah ♥
-    </p>
-
-    <p>
-        A little birthday surprise for Angga.
-    </p>
-
-</footer>
-
-
-<!-- SCRIPT -->
-<script src="script.js"></script>
+  <!-- SCRIPT -->
+  <script src="script.js"></script>
 
 </body>
 </html>
